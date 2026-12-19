@@ -1,0 +1,18 @@
+{
+  "name": "เฉิงตู–ฉงชิ่ง 12 วัน 11 คืน (ครอบครัว 7 ท่าน)",
+  "short_name": "เฉิงตู–ฉงชิ่ง",
+  "description": "คู่มือเที่ยว+กิน+ซื้อตั๋วครบ สำหรับครอบครัว 7 ท่าน 25 ธ.ค. 2026 – 5 ม.ค. 2027",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#222938",
+  "theme_color": "#222938",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
