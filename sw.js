@@ -1,5 +1,5 @@
 /* Service worker: ให้คู่มือใช้งานได้แบบออฟไลน์ (เช่น ตอนอยู่จีนที่เข้าเว็บต่างประเทศช้า/ถูกบล็อก) */
-const VERSION = "v1.0.1";
+const VERSION = "v1.1.0";
 const SHELL_CACHE = "cqtrip-shell-" + VERSION;
 const IMG_CACHE = "cqtrip-img-" + VERSION;
 const SHELL = [

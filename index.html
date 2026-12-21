@@ -378,6 +378,37 @@
     border-top: 1px solid var(--border); background: var(--card); padding: 20px 14px;
     text-align: center; font-size: 0.8rem; color: var(--text-sub);
   }
+  /* =========================================================
+     10. FOOD & LOCAL SPOTS
+     ========================================================= */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-row .fl-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-right: 2px; }
+  .chip {
+    padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--sub); color: var(--text); font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .chip:hover { opacity: 0.88; }
+  .chip.on { background: var(--coral); color: var(--btn-text); border-color: var(--coral); }
+  .chip.on.off-tone { background: var(--mint); border-color: var(--mint); }
+  .food-card {
+    background: var(--sub); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+    display: flex; flex-direction: column; gap: 9px; transition: opacity 0.2s;
+  }
+  .food-card .f-name { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+  .food-card .f-cn { color: var(--coral); font-weight: 700; font-size: 0.86rem; word-break: break-word; }
+  .food-card .f-en { font-size: 0.74rem; color: var(--text-muted); }
+  .food-card .f-txt { font-size: 0.79rem; color: var(--text-sub); }
+  .food-card .f-box { background: var(--card); border-radius: 10px; padding: 8px 10px; font-size: 0.78rem; }
+  .dish { display: inline-block; padding: 3px 8px; border-radius: 8px; background: var(--amber-bg); color: var(--amber); font-size: 0.72rem; font-weight: 600; margin: 2px 2px 0 0; }
+  .spicy-0 { background: var(--mint-bg); color: var(--mint); border-color: var(--mint); }
+  .spicy-1 { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+  .spicy-2 { background: var(--coral-bg); color: var(--coral); border-color: var(--coral); }
+  .spicy-3 { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+  .food-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .flash-cn.fs { font-size: 1.2rem; text-align: left; line-height: 1.6; white-space: pre-line; user-select: text; }
+  .food-empty { text-align: center; padding: 22px; color: var(--text-muted); font-size: 0.85rem; }
+
   /* PWA / offline / mobile polish */
   .btn:disabled { opacity: 0.45; cursor: default; }
   .btn:focus-visible, .tab-btn:focus-visible, .day-pill:focus-visible, input:focus-visible {
@@ -433,6 +464,7 @@
       <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">🖼️ สมุดภาพ & ตึกแฝด</button>
       <button class="tab-btn" data-tab="westsichuan" onclick="switchTab('westsichuan')">🏔️ 5 แหล่งเสฉวนตะวันตก</button>
       <button class="tab-btn" data-tab="toolkit" onclick="switchTab('toolkit')">🧳 คู่มือ 7 ท่าน & โพยจีน</button>
+      <button class="tab-btn" data-tab="food" onclick="switchTab('food')">🍜 ร้านเด็ด & มุมลับคนท้องถิ่น</button>
     </nav>
   </div>
 </header>
@@ -710,6 +742,51 @@
     </div>
   </section>
 
+
+  <!-- ==================== TAB 7: FOOD, CAFES & LOCAL SPOTS ==================== -->
+  <section id="panel-food" class="section-panel">
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <h2 class="sec-title">🍜 ร้านเด็ด คาเฟ่ & มุมลับที่คนท้องถิ่นไปจริง (คัดให้แฟนเรื่องมาก)</h2>
+          <p class="sec-desc">ร้านไฟน์ไดนิ่ง ร้านดั้งเดิม คาเฟ่ดี ๆ และซอยลับที่นักท่องเที่ยวไม่ค่อยรู้ พร้อมชื่อจีนสำหรับปักหมุด DiDi และโพยสั่งอาหารไม่เผ็ดสำหรับคุณปู่คุณย่าและน้อง</p>
+        </div>
+        <div class="flex-wrap">
+          <span id="food-count" class="badge b-mint">0 ร้าน</span>
+        </div>
+      </div>
+
+      <div class="sub-card mt-3" style="border-left:4px solid var(--red);">
+        <strong style="color:var(--red);font-size:0.88rem;">🌶️ กฎ 3 ข้อสำหรับแฟนเรื่องมาก + ครอบครัวไม่เผ็ด</strong>
+        <p style="font-size:0.8rem;color:var(--text-sub);margin-top:4px;">
+          1. <strong>ร้านดัง/มิชลิน/ร้านที่คนรอคิวยาว:</strong> กดคิว WeChat (在线排号/取号) ก่อนถึง 30–60 นาที หรือไปช่วงเปิดร้าน (11:00–11:15 น. / 17:00–17:15 น.)<br>
+          2. <strong>สั่ง 2 ระดับ:</strong> ผู้ใหญ่ขอ <code>中辣</code> (เผ็ดกลาง) หรือ <code>微辣</code> (เผ็ดน้อย) ส่วน ส.ว.+น้องสั่ง <code>不辣 / 免辣</code> (ไม่เผ็ดเลย ไม่ใส่พริก ไม่ใส่ฮวาเจียว <code>不放花椒</code>) แยกจานหรือสั่งแบบ <code>分开做</code> (ทำแยก)<br>
+          3. <strong>เวลาอันมีค่า:</strong> ไปร้านที่อยู่ใกล้จุดเที่ยวของวันนั้น เพื่อไม่เสียเวลาเดินทางย้อน (ดูป้าย "ใกล้วันที่" ในแต่ละการ์ด)
+        </p>
+      </div>
+
+      <div class="filter-row mt-3" id="food-city-row">
+        <span class="fl-label">🏙️ เมือง:</span>
+      </div>
+      <div class="filter-row mt-2" id="food-cat-row">
+        <span class="fl-label">🍽️ ประเภท:</span>
+      </div>
+      <div class="filter-row mt-2" id="food-spicy-row">
+        <span class="fl-label">🌶️ ความเผ็ด:</span>
+      </div>
+      <div class="filter-row mt-2" id="food-near-row">
+        <span class="fl-label">📍 ใกล้วันที่:</span>
+      </div>
+    </div>
+
+    <div class="grid g-3" id="food-grid"></div>
+
+    <div class="card">
+      <h2 class="sec-title">🈳 โพยสั่งอาหารภาษาจีนแบบสั้น (ยื่นพนักงาน)</h2>
+      <p class="sec-desc">แตะเพื่อขยายเต็มจอ แล้วยื่นให้พนักงานดู</p>
+      <div class="grid g-3 mt-3" id="food-flashcards"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -782,9 +859,9 @@ function regCopy(text) {
   return k;
 }
 
-function regFlash(tag, cn, th) {
+function regFlash(tag, cn, th, multi) {
   const k = "fl_" + (++uid);
-  flashMap[k] = { tag, cn, th };
+  flashMap[k] = { tag, cn, th, multi: !!multi };
   return k;
 }
 
@@ -830,6 +907,7 @@ function openFlash(k) {
   if (!d) return;
   document.getElementById("fm-tag").textContent = d.tag;
   document.getElementById("fm-cn").textContent = d.cn;
+  document.getElementById("fm-cn").classList.toggle("fs", !!d.multi);
   document.getElementById("fm-th").textContent = d.th;
   const ck = regCopy(d.cn);
   document.getElementById("fm-copy").onclick = () => copyByKey(ck);
@@ -1444,7 +1522,7 @@ function toggleSenior() {
   applySenior();
 }
 
-const TAB_NAMES = ["distance", "itinerary", "tickets", "gallery", "westsichuan", "toolkit"];
+const TAB_NAMES = ["distance", "itinerary", "tickets", "gallery", "westsichuan", "toolkit", "food"];
 
 function switchTab(t, fromHash) {
   if (!TAB_NAMES.includes(t)) t = "distance";
@@ -1473,6 +1551,10 @@ function readHash() {
   if (t && t !== state.tab) switchTab(t, true);
 }
 window.addEventListener("hashchange", readHash);
+document.addEventListener("DOMContentLoaded", () => {
+  const t = decodeURIComponent(location.hash.replace(/^#/, "")).split("/")[0];
+  if (TAB_NAMES.includes(t) && t !== state.tab) switchTab(t, true);
+});
 
 // =========================================================
 // 8. RENDERERS: CORE, HUB, ITINERARY
@@ -1993,6 +2075,1174 @@ function calcFee() {
 }
 
 // =========================================================
+// =========================================================
+// =========================================================
+// =========================================================
+// 10B. FOOD, CAFES & LOCAL SPOTS (verified by research, Dec 2026)
+// =========================================================
+const FOOD_PLACES = [
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "ไฟน์ไดนิ่ง",
+  "name_cn": "玉芝兰",
+  "name_en": "Yu Zhi Lan",
+  "name_th_suggest": "อวี้จือหลาน",
+  "area_cn": "武侯区/成都城区（จุดสาขาต้องยืนยัน）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥600–1,200+",
+  "spicy": 2,
+  "must_order_cn": [
+   "时令川菜套餐 (สำรับตามฤดูกาล)",
+   "清汤类菜式 (ซุปใส)",
+   "低辣川味菜 (เมนูเสฉวนเผ็ดน้อย)"
+  ],
+  "why_locals": "ร้านสองดาวมิชลินที่ถูกยกให้เป็นหนึ่งในมาตรฐานไฟน์ไดนิ่งของเฉิงตู เหมาะกับคู่รักที่จริงจังเรื่องวัตถุดิบและเทคนิค",
+  "tip": "จองล่วงหน้าและแจ้ง 不辣/微辣 สำหรับผู้สูงอายุและเด็ก; ตรวจสาขาและเมนูชิมใน Dianping/Amap ก่อนจ่ายมัดจำ",
+  "hours": "",
+  "map_keyword_cn": "玉芝兰 成都",
+  "sources": [
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants",
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://m.bjnews.com.cn/detail/1725351461168282.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "โมเดิร์นยุโรป/มิชลิน",
+  "name_cn": "会馆",
+  "name_en": "The Hall",
+  "name_th_suggest": "ฮุ่ยก่วน (The Hall)",
+  "area_cn": "锦江区 太古里广东会馆",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥500–1,000+",
+  "spicy": 1,
+  "must_order_cn": [
+   "季节性泛欧陆菜单 (เมนูยุโรปตามฤดูกาล)",
+   "法式技法川味菜 (จานผสมเทคนิคฝรั่งเศส-เสฉวน)",
+   "时令甜点 (ของหวานตามฤดูกาล)"
+  ],
+  "why_locals": "ร้านหนึ่งดาวมิชลินเปิดใหม่ในอาคารประวัติศาสตร์广东会馆ของ Louis Vuitton Maison; ใช้วัตถุดิบตามฤดูกาลและรสเสฉวนแบบร่วมสมัย",
+  "tip": "เหมาะกับมื้อฉลองของผู้ใหญ่ แต่ถามเมนูเด็กก่อน; จองโต๊ะและขอรสอ่อน",
+  "hours": "",
+  "map_keyword_cn": "会馆 The Hall 成都太古里",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "เสฉวนพรีเมียม",
+  "name_cn": "芳香景",
+  "name_en": "Fang Xiang Jing",
+  "name_th_suggest": "ฟางเซียงจิ่ง",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥200–350",
+  "spicy": 2,
+  "must_order_cn": [
+   "时令川菜 (เสฉวนตามฤดูกาล)",
+   "鱼香类菜式 (รสหอมปลา)",
+   "清蒸/清汤菜 (เมนูนึ่ง/ซุปใส)"
+  ],
+  "why_locals": "อยู่ในรายชื่อร้านหนึ่งดาวมิชลินปี 2025 และยังอยู่ในไดเรกทอรีมิชลินปัจจุบัน เหมาะกับมื้อเสฉวนคุณภาพสูง",
+  "tip": "สั่งจานไม่เผ็ดแยกสำหรับเด็กและผู้สูงอายุ; โทร/แชตถามระดับ辣ก่อน",
+  "hours": "",
+  "map_keyword_cn": "芳香景 成都",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://m.bjnews.com.cn/detail/1725351461168282.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "ร้านเสฉวนมิชลิน",
+  "name_cn": "马旺子",
+  "name_en": "Ma Wang Zi / Ma's Kitchen (Jinjiang)",
+  "name_th_suggest": "หม่า​วั่งจื่อ",
+  "area_cn": "锦江区",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥120–250",
+  "spicy": 2,
+  "must_order_cn": [
+   "川味家常菜 (เสฉวนแบบบ้าน)",
+   "蒸菜 (อาหารนึ่ง)",
+   "时令小炒 (ผัดตามฤดูกาล)"
+  ],
+  "why_locals": "สื่อจีนระบุเป็นร้านหนึ่งดาวมิชลินปี 2025 และไดเรกทอรีมิชลินยังมี Ma’s Kitchen (Jinjiang); เหมาะกับการแชร์หลายจาน",
+  "tip": "ชื่อบนแผนที่อาจต่างกัน ให้ค้นทั้ง 马旺子 และ Ma's Kitchen; แจ้ง 微辣/不辣",
+  "hours": "",
+  "map_keyword_cn": "马旺子 成都锦江",
+  "sources": [
+   "https://m.bjnews.com.cn/detail/1725351461168282.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "เสฉวนสำหรับครอบครัว",
+  "name_cn": "芙蓉凰",
+  "name_en": "Fu Rong Huang",
+  "name_th_suggest": "ฝูหรงหวง",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥150–280",
+  "spicy": 2,
+  "must_order_cn": [
+   "川味热菜 (อาหารเสฉวนจานร้อน)",
+   "清汤菜 (เมนูซุปใส)",
+   "时蔬 (ผักตามฤดูกาล)"
+  ],
+  "why_locals": "ได้รับการจัดเป็นร้านหนึ่งดาวมิชลินในปี 2025 และยังอยู่ในไดเรกทอรีมิชลิน เหมาะกับมื้อแชร์ของครอบครัว",
+  "tip": "บอกพนักงานว่าเด็กและผู้สูงอายุทานเผ็ดไม่ได้; เลือกจานนึ่ง/ผัดไม่ใส่พริก",
+  "hours": "",
+  "map_keyword_cn": "芙蓉凰 成都",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "ร้านบ้านๆ มิชลิน",
+  "name_cn": "荣园餐馆",
+  "name_en": "Rong Yuan Can Guan",
+  "name_th_suggest": "หรงหยวนฉานก่วน",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥60–120",
+  "spicy": 2,
+  "must_order_cn": [
+   "家常川菜 (เสฉวนแบบบ้าน)",
+   "蒸蛋/豆腐类 (ไข่นึ่ง/เต้าหู้)",
+   "时蔬 (ผักตามฤดูกาล)"
+  ],
+  "why_locals": "เป็นร้าน Bib Gourmand ใหม่ในคู่มือ 2025 และไดเรกทอรีมิชลินระบุเป็นร้านเสฉวนราคากลาง เหมาะกับการลองรสท้องถิ่นโดยไม่ต้องไฟน์ไดนิ่ง",
+  "tip": "ไปก่อน 11:30 หรือ 17:00 เพื่อเลี่ยงคิว; ขอ不辣สำหรับจานเด็ก",
+  "hours": "",
+  "map_keyword_cn": "荣园餐馆 成都",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "ร้านเสฉวนคุ้มค่า",
+  "name_cn": "恭州·巴蜀味苑",
+  "name_en": "Gong Zhou · Ba Shu Wei Yuan",
+  "name_th_suggest": "กงโจว ปาซูเว่ยหยวน",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥50–100",
+  "spicy": 2,
+  "must_order_cn": [
+   "巴蜀家常菜 (อาหารบ้านปาสู่)",
+   "蒸菜 (อาหารนึ่ง)",
+   "清汤/时蔬 (ซุปใส/ผัก)"
+  ],
+  "why_locals": "ร้าน Bib Gourmand ใหม่ปี 2025 ที่สื่อท้องถิ่นจัดเป็นร้านเสฉวนบ้านๆ ราคาเข้าถึงง่าย",
+  "tip": "เหมาะมื้อกลางวันแบบแชร์; พกประโยค 不辣、少油 ให้พนักงาน",
+  "hours": "",
+  "map_keyword_cn": "恭州·巴蜀味苑 成都",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "ไฟน์ไดนิ่งฝรั่งเศสผสมเสฉวน",
+  "name_cn": "Co-Restaurant 蔻",
+  "name_en": "Co-Restaurant",
+  "name_th_suggest": "โค เรสเตอรองต์ (โค่ว)",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥350–700",
+  "spicy": 1,
+  "must_order_cn": [
+   "现代法餐菜单 (เมนูฝรั่งเศสร่วมสมัย)",
+   "沿海风土菜 (จานวัตถุดิบชายฝั่ง)",
+   "川渝融合菜 (จานผสมเสฉวน-ฉงชิ่ง)"
+  ],
+  "why_locals": "รายงาน Black Pearl 2025 ระบุว่าเป็นร้านใหม่ในลิสต์และเป็นโมเดิร์นเฟรนช์ที่ผสมภูมิภาคชายฝั่งกับ川渝 เหมาะกับคู่รักสายอาหาร",
+  "tip": "จองล่วงหน้าและสอบถามเมนูเด็ก/รสเผ็ด เพราะเป็น tasting-style มากกว่าร้านครอบครัว",
+  "hours": "",
+  "map_keyword_cn": "Co-Restaurant 蔻 成都",
+  "sources": [
+   "https://www.cditv.cn/show/4813-2031142.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "อาหารจีนพรีเมียม",
+  "name_cn": "银芭1986餐厅",
+  "name_en": "Yinba 1986 Restaurant",
+  "name_th_suggest": "อินปา 1986",
+  "area_cn": "成都城区（ยืนยันสาขา）",
+  "nearby": "anywhere",
+  "price_pp_cny": "¥250–500",
+  "spicy": 2,
+  "must_order_cn": [
+   "银芭三味鸡 (ไก่สามรสซิกเนเจอร์)",
+   "时令菜 (อาหารตามฤดูกาล)",
+   "清汤菜 (ซุปใส)"
+  ],
+  "why_locals": "อยู่ใน 20 ร้าน Chengdu ที่ติด Black Pearl 2025 และเมนู 银芭三味鸡 ได้รางวัลเมนูตัวแทนเฉิงตู",
+  "tip": "ถามระดับเผ็ดของ鸡และสั่งซุป/ผักเพิ่มสำหรับผู้สูงอายุ; ยืนยันสาขาในแผนที่",
+  "hours": "",
+  "map_keyword_cn": "银芭1986餐厅 成都",
+  "sources": [
+   "https://www.cditv.cn/show/4813-2031142.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "restaurant",
+  "sub": "อาหารมาเลเซียไม่เผ็ด",
+  "name_cn": "PappaKOPI马来茶餐室（骡马市店）",
+  "name_en": "PappaKOPI Malaysian Tea Restaurant (Luomashi)",
+  "name_th_suggest": "ปัปปาโกปี ร้านชามาเลเซีย",
+  "area_cn": "青羊区 骡马市",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥35–80",
+  "spicy": 1,
+  "must_order_cn": [
+   "咖椰吐司 (ขนมปังสังขยา)",
+   "马来咖啡 (กาแฟมาเลย์)",
+   "海南鸡饭/米饭类 (ข้าวไก่ไหหลำ/เมนูข้าว)"
+  ],
+  "why_locals": "เส้นทางอาหารทางการของเฉิงตูปี 2025 ใส่สาขานี้ไว้ในชุดร้านอาหารย่านเมืองเก่า เป็นตัวเลือกสบายกว่าร้านเสฉวนสำหรับเด็กและผู้สูงอายุ",
+  "tip": "เหมาะมื้อเช้าหรือมื้อเบา; ตรวจว่าชื่อสาขายังเหมือนเดิมใน Amap",
+  "hours": "",
+  "map_keyword_cn": "PappaKOPI马来茶餐室（骡马市店）",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "cafe",
+  "sub": "ร้านน้ำชามิชลิน",
+  "name_cn": "谧寻茶室",
+  "name_en": "Mi Xun Teahouse",
+  "name_th_suggest": "มี่สวิน ทีเฮาส์",
+  "area_cn": "锦江区 大慈寺/成都博舍",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥280+",
+  "spicy": 0,
+  "must_order_cn": [
+   "精致川味素食 (อาหารเสฉวนมังสวิรัติ)",
+   "时令茶 (ชาตามฤดูกาล)",
+   "中式茶点 (ขนมชาจีน)"
+  ],
+  "why_locals": "มิชลินระบุเป็น Green Star และร้านมังสวิรัติ; Dianping snippet ที่ค้นพบระบุประมาณ ¥280/คนและอยู่ใน成都博舍 เหมาะกับผู้สูงอายุ",
+  "tip": "จองล่วงหน้า; เป็นมื้อช้า/ประสบการณ์เต็มรูปแบบมากกว่าคาเฟ่เร็วๆ",
+  "hours": "",
+  "map_keyword_cn": "谧寻茶室 成都博舍",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants",
+   "http://m.dianping.com/shop/26210702?msource=applemaps"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "cafe",
+  "sub": "คาเฟ่ลับย่านชุมชน",
+  "name_cn": "当归咖啡馆（玉林店）",
+  "name_en": "Dangui Cafe (Yulin)",
+  "name_th_suggest": "ตังกุย คาเฟ่ ยวี่หลิน",
+  "area_cn": "武侯区 玉林西街",
+  "nearby": "yulin",
+  "price_pp_cny": "¥35–75",
+  "spicy": 0,
+  "must_order_cn": [
+   "开心果鲜奶咖啡 (ลาเต้พิสตาชิโอ)",
+   "芋泥麻薯巴斯克芝士蛋糕 (ชีสเค้กเผือกโมจิ)",
+   "手冲咖啡 (กาแฟดริป)"
+  ],
+  "why_locals": "โพสต์ผู้สร้างท้องถิ่นบน Trip.com เดือน พ.ค. 2026 ระบุว่าอยู่ในตรอก玉林西街 บรรยากาศวินเทจและขนมคุณภาพดี",
+  "tip": "ไปกลางวันและรวมกับการเดิน玉林四巷; ที่นั่งไม่มากและทางตรอกอาจไม่เหมาะรถเข็น",
+  "hours": "",
+  "map_keyword_cn": "当归咖啡馆（玉林店）",
+  "sources": [
+   "https://hk.trip.com/moments/detail/chengdu-104-146155991/"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "dessert",
+  "sub": "ขนมอบท้องถิ่น",
+  "name_cn": "协盛隆川饼（玉林东路店）",
+  "name_en": "Xieshenglong Sichuan Pastry (Yulin East Road)",
+  "name_th_suggest": "เซี่ยเซิ่งหลง ขนมเสฉวน",
+  "area_cn": "武侯区 玉林东路",
+  "nearby": "yulin",
+  "price_pp_cny": "¥10–40",
+  "spicy": 0,
+  "must_order_cn": [
+   "川饼 (ขนมอบเสฉวน)",
+   "传统糕点 (ขนมจีนโบราณ)",
+   "时令点心 (ขนมตามฤดูกาล)"
+  ],
+  "why_locals": "เส้นทางอาหารทางการของเฉิงตูปี 2025 ใส่ร้านนี้ไว้ในเส้นทาง玉林แบบร้านท้องถิ่น เหมาะซื้อกลับและให้เด็ก/ผู้สูงอายุ",
+  "tip": "ซื้อช่วงเช้าหรือบ่ายก่อนของหมด; เป็นร้านขนม ไม่ใช่มื้อหลัก",
+  "hours": "",
+  "map_keyword_cn": "协盛隆川饼（玉林东路店）",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "breakfast",
+  "sub": "ก๋วยเตี๋ยวท้องถิ่น",
+  "name_cn": "万三面馆（锦江）",
+  "name_en": "Wan San Mian Guan (Jinjiang)",
+  "name_th_suggest": "ว่านซานเมี่ยนก่วน",
+  "area_cn": "锦江区",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥15–35",
+  "spicy": 2,
+  "must_order_cn": [
+   "面条 (บะหมี่)",
+   "清汤面 (บะหมี่น้ำใส)",
+   "小菜 (เครื่องเคียง)"
+  ],
+  "why_locals": "ร้าน Bib Gourmand ใหม่ปี 2025 และไดเรกทอรีมิชลินระบุเป็นร้านเส้นใน锦江 เหมาะกับมื้อเช้าราคาประหยัด",
+  "tip": "เลือก 清汤面 ให้เด็ก/ผู้สูงอายุ; ไปเช้าและเตรียมยืนรอถ้าที่นั่งเต็ม",
+  "hours": "",
+  "map_keyword_cn": "万三面馆（锦江）",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "breakfast",
+  "sub": "ก๋วยเตี๋ยวท้องถิ่น",
+  "name_cn": "吴记怪味面（锦江）",
+  "name_en": "Wu Ji Guai Wei Mian (Jinjiang)",
+  "name_th_suggest": "อู๋จี้กว่ายเว่ยเมี่ยน",
+  "area_cn": "锦江区",
+  "nearby": "hotel/IFS",
+  "price_pp_cny": "¥15–35",
+  "spicy": 3,
+  "must_order_cn": [
+   "怪味面 (บะหมี่ซอสเข้ม)",
+   "清汤面 (บะหมี่น้ำใส)",
+   "小菜 (เครื่องเคียง)"
+  ],
+  "why_locals": "เป็นร้าน Bib Gourmand ใหม่ปี 2025 ในหมวดเส้นและอยู่ในไดเรกทอรีมิชลินปัจจุบัน",
+  "tip": "คำว่า 怪味 มักมีพริก; เด็กควรสั่ง 清汤面 และให้ผู้ใหญ่ลองซอสแยก",
+  "hours": "",
+  "map_keyword_cn": "吴记怪味面（锦江）",
+  "sources": [
+   "https://sichuan.scol.com.cn/ggxw/202409/82600541.html",
+   "https://guide.michelin.com/nz/en/chengdu-municipality/chengdu/restaurants"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "ย่านเดินเล่นท้องถิ่น",
+  "name_cn": "玉林西路—玉林四巷",
+  "name_en": "Yulin West Road and Yulin 4th Lane",
+  "name_th_suggest": "ถนนยวี่หลินซี–ตรอกยวี่หลิน 4",
+  "area_cn": "武侯区 玉林",
+  "nearby": "yulin",
+  "price_pp_cny": "ฟรี (ไม่รวมอาหาร)¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "街头小吃 (ของกินริมทาง)",
+   "咖啡 (กาแฟ)",
+   "川式小吃 (ของว่างเสฉวน)"
+  ],
+  "why_locals": "เส้นทางท่องเที่ยวทางการปี 2025 ใส่玉林西路ในเส้นทางกลางคืน และโพสต์ปี 2026 อธิบายตรอกชุมชน คาเฟ่ กำแพงศิลป์ และร้านเล็กๆ",
+  "tip": "เดินช่วงกลางวันถึงหัวค่ำ; เลี่ยงส่วนบาร์ดึกสำหรับเด็กและผู้สูงอายุ",
+  "hours": "พื้นที่สาธารณะ; เวลาเปิดร้านต่างกัน",
+  "map_keyword_cn": "玉林西路",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00",
+   "https://hk.trip.com/moments/detail/chengdu-104-146155991/"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "ริมน้ำเงียบๆ",
+  "name_cn": "铁像寺水街",
+  "name_en": "Tiexiang Temple Water Street",
+  "name_th_suggest": "ถนนริมน้ำวัดเถี่ยเซียง",
+  "area_cn": "高新区 天府一街",
+  "nearby": "jiaozi",
+  "price_pp_cny": "ฟรี¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "茶饮 (เครื่องดื่มชา)",
+   "小吃 (ของว่าง)",
+   "咖啡 (กาแฟ)"
+  ],
+  "why_locals": "เส้นทางทางการปี 2025 จับคู่กับ桂溪生态公园และ天府艺术公园; China News บรรยายบรรยากาศว่างและสงบ เหมาะเดินช้าๆ",
+  "tip": "ไปช่วงบ่ายก่อนค่ำ พื้นค่อนข้างเดินง่ายแต่ควรพกรถเข็นสำหรับผู้สูงอายุที่เหนื่อยง่าย",
+  "hours": "พื้นที่กลางแจ้ง; ร้านต่างๆ มีเวลาต่างกัน",
+  "map_keyword_cn": "铁像寺水街",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00",
+   "https://www.sc.chinanews.com.cn/kjsc/index.shtml"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "ทะเลสาบและสถาปัตยกรรม",
+  "name_cn": "麓湖CPI／麓湖生态城",
+  "name_en": "Luhu CPI / Luhu Eco-city",
+  "name_th_suggest": "ลู่หู ซีพีไอ–เมืองนิเวศลู่หู",
+  "area_cn": "天府新区",
+  "nearby": "jiaozi",
+  "price_pp_cny": "ฟรี (กิจกรรม/คาเฟ่คิดเพิ่ม)¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "湖畔咖啡 (กาแฟริมทะเลสาบ)",
+   "轻食 (อาหารเบา)",
+   "甜点 (ของหวาน)"
+  ],
+  "why_locals": "เส้นทาง夜游ทางการปี 2025 ระบุ天府双塔→麓湖CPI เป็นหนึ่งในเส้นทางกลางคืนของเฉิงตู เหมาะชมสถาปัตยกรรมและริมน้ำมากกว่าฝูงชนใจกลางเมือง",
+  "tip": "ไกลจากโรงแรมและลมหนาวแรง; ใช้ DiDi แบบไป-กลับและไปก่อนมืด",
+  "hours": "โครงการ/ร้านต่างๆ มีเวลาต่างกัน; ยืนยันวันเดินทาง",
+  "map_keyword_cn": "麓湖CPI",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "ศิลปะและพิพิธภัณฑ์",
+  "name_cn": "成都天府艺术公园",
+  "name_en": "Chengdu Tianfu Art Park",
+  "name_th_suggest": "สวนศิลปะเทียนฝู่เฉิงตู",
+  "area_cn": "金牛区",
+  "nearby": "anywhere",
+  "price_pp_cny": "ฟรี (นิทรรศการอาจมีค่าใช้จ่าย)¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "咖啡 (กาแฟ)",
+   "文创甜点 (ของหวานครีเอทีฟ)",
+   "馆内轻食 (อาหารเบาในพื้นที่)"
+  ],
+  "why_locals": "ถูกใส่ทั้งเส้นทาง追光และเส้นทาง文化ของทางการปี 2025 เป็นพื้นที่กว้างและสงบกว่าชุนซีลู่ เหมาะถ่ายรูปและพักจากย่านช้อปปิ้ง",
+  "tip": "ตรวจนิทรรศการ/เวลาเปิดก่อนออก; เดินไม่ต้องเร่งและนั่งพักเป็นช่วงสำหรับผู้สูงอายุ",
+  "hours": "พื้นที่และพิพิธภัณฑ์มีเวลาต่างกัน; ยืนยันวันเดินทาง",
+  "map_keyword_cn": "成都天府艺术公园",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "ทะเลสาบชานเมือง",
+  "name_cn": "兴隆湖（白泽台、1号桥）",
+  "name_en": "Xinglong Lake (Baizetai, Bridge No.1)",
+  "name_th_suggest": "ทะเลสาบซิงหลง",
+  "area_cn": "天府新区",
+  "nearby": "jiaozi",
+  "price_pp_cny": "ฟรี¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "湖畔咖啡 (กาแฟริมทะเลสาบ)",
+   "小吃 (ของว่าง)",
+   "简餐 (อาหารจานเบา)"
+  ],
+  "why_locals": "เส้นทาง追光ทางการปี 2025 ระบุ兴隆湖และจุด白泽台、1号桥โดยตรง เป็นพื้นที่เปิดโล่งที่คนท้องถิ่นใช้เดินเล่นและชมแสง",
+  "tip": "เหมาะไปกลางวันมากกว่าค่ำในเดือนธันวาคม; นั่งรถไกลและลมแรง ควรเตรียมเสื้อกันหนาว",
+  "hours": "พื้นที่กลางแจ้ง; ร้านต่างๆ มีเวลาต่างกัน",
+  "map_keyword_cn": "兴隆湖白泽台",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chengdu",
+  "category": "hidden_spot",
+  "sub": "หมู่บ้านศิลปะนอกเมือง",
+  "name_cn": "明月村",
+  "name_en": "Mingyue Village",
+  "name_th_suggest": "หมู่บ้านหมิงเยวี่ย",
+  "area_cn": "蒲江县",
+  "nearby": "west",
+  "price_pp_cny": "ฟรี (เวิร์กช็อป/อาหารคิดเพิ่ม)¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "乡村茶点 (ขนมชาแบบชนบท)",
+   "农家菜 (อาหารบ้านไร่)",
+   "手作体验 (กิจกรรมงานฝีมือ)"
+  ],
+  "why_locals": "เส้นทางชนบททางการปี 2025 ใส่明月村ไว้ในเส้นทางชมชนบทและอาหาร เป็นตัวเลือกนอกเมืองที่คนไม่แน่นเท่าย่านท่องเที่ยวหลัก",
+  "tip": "ต้องจัดรถไป-กลับและเผื่อเวลาเต็มวัน; ตรวจสภาพอากาศและกิจกรรมเดือนธันวาคมก่อน",
+  "hours": "หมู่บ้าน/กิจกรรมต่างๆ มีเวลาต่างกัน; ยืนยันวันเดินทาง",
+  "map_keyword_cn": "明月村 蒲江",
+  "sources": [
+   "https://view.inews.qq.com/a/20250926A03EHZ00"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "ไฟน์ไดนิ่ง",
+  "name_cn": "罗宾斯牛排馆",
+  "name_en": "Robin's Grill &amp; Teppanyaki",
+  "name_th_suggest": "โรบินส์ กริลล์",
+  "area_cn": "江北区 重庆丽晶酒店",
+  "nearby": "guanyinqiao",
+  "price_pp_cny": "~500–800¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "和牛牛排—สเต๊กวากิว",
+   "炭烤牛排—สเต๊กย่างถ่าน",
+   "铁板料理—เท็ปปัน"
+  ],
+  "why_locals": "ร้านสเต๊กระดับสูงที่人民网ระบุว่าได้黑珍珠ต่อเนื่อง 5 ปีและเป็นร้านตะวันตก唯一ของ重庆ที่ติด榜 เหมาะกับมื้อฉลองและคู่หูที่เลือกเรื่องอาหารมาก",
+  "tip": "ควรจองล่วงหน้าก่อนช่วงปีใหม่ ขอที่นั่งลิฟต์/โต๊ะเหมาะกับผู้สูงอายุ และยืนยันเมนูเซ็ตกับเวลาวันหยุด",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "重庆丽晶酒店 罗宾斯牛排馆",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html",
+   "https://hk.trip.com/restaurant/china/chongqing/detail/robin-s-grill-and-teppanyaki-30997193/"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "ไฟน์ไดนิ่งจีน",
+  "name_cn": "山茶四季（万象城店）",
+  "name_en": "Shancha Four Seasons",
+  "name_th_suggest": "ซานฉา สี่ฤดู",
+  "area_cn": "九龙坡区 万象城",
+  "nearby": "anywhere",
+  "price_pp_cny": "~200–400¥",
+  "spicy": 1,
+  "must_order_cn": [
+   "时令创意菜—อาหารสร้างสรรค์ตามฤดูกาล",
+   "川味意境菜—อาหารเสฉวนร่วมสมัย",
+   "招牌甜品—ของหวานประจำร้าน"
+  ],
+  "why_locals": "ร้านใน万象城ที่人民网/重庆日报ระบุว่าติด黑珍珠 2025 และติด榜ต่อเนื่อง บรรยากาศเงียบกว่าร้านริมถนน เหมาะกับผู้สูงอายุ",
+  "tip": "จองมื้อเที่ยงหรือมื้อเย็นก่อนวันหยุด ขอปรับรสเผ็ดเป็นอ่อน และตรวจเมนู/ราคาปัจจุบันใน大众点评",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "山茶四季 万象城店",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html",
+   "https://hk.trip.com/moments/detail/chongqing-158-139272799/"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "อาหารจีนร่วมสมัย",
+  "name_cn": "于塗·文化餐厅（棕榈店）",
+  "name_en": "Yu Tu Culture Restaurant",
+  "name_th_suggest": "อวี๋ถู คัลเจอร์ เรสเตอรองต์",
+  "area_cn": "渝北区 棕榈泉",
+  "nearby": "anywhere",
+  "price_pp_cny": "~499–600¥",
+  "spicy": 1,
+  "must_order_cn": [
+   "川味意境菜—อาหารเสฉวนจัดจานสวย",
+   "狮子头—ลูกชิ้นหมูสไตล์จีน",
+   "白斩鸡—ไก่ต้มสับ"
+  ],
+  "why_locals": "ร้าน川味意境菜ที่ติด黑珍珠หลายปี เหมาะสำหรับคนที่อยากได้รส重庆แต่ไม่อยากนั่งหม้อไฟ",
+  "tip": "ราคาและคอร์สอาจเปลี่ยนช่วงปีใหม่ ควรจองห้อง/โต๊ะลิฟต์และขอเมนูไม่เผ็ดสำหรับเด็กกับผู้สูงอายุ",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "于塗·文化餐厅 棕榈店",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html",
+   "https://gs.ctrip.com/html5/you/foods/fooddetail/158/134094951.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "มังสวิรัติรสไม่จัด",
+  "name_cn": "千阅鸣素食私宴",
+  "name_en": "Qianyue Ming Vegetarian Private Banquet",
+  "name_th_suggest": "เชียนเยว่หมิง",
+  "area_cn": "重庆市区（具体店址以平台为准）",
+  "nearby": "anywhere",
+  "price_pp_cny": "~253¥",
+  "spicy": 1,
+  "must_order_cn": [
+   "川味素食—อาหารมังสวิรัติรสเสฉวน",
+   "时令蔬食—ผักตามฤดูกาล",
+   "素宴套餐—ชุดอาหารมังสวิรัติ"
+  ],
+  "why_locals": "人民网报道ว่าได้黑珍珠ต่อเนื่อง 7 ครั้ง และใช้รส川渝กับวัตถุดิบพืช เหมาะกับมื้อหนึ่งที่อยากพักจากเนื้อและหมาล่า",
+  "tip": "ชื่อสาขา/ที่อยู่ต้องค้นใน大众点评ก่อนเรียกรถ เพราะแหล่งข่าวไม่ได้ให้ที่อยู่เต็ม จองล่วงหน้า",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "千阅鸣素食私宴",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "หม้อไฟเลือกไม่เผ็ด",
+  "name_cn": "滟设火锅料理（南滨路店）",
+  "name_en": "Yanshe Hotpot Cuisine",
+  "name_th_suggest": "เยี่ยนเช่อ ฮอตพอต",
+  "area_cn": "南岸区 南滨路",
+  "nearby": "southbank",
+  "price_pp_cny": "~200–400¥",
+  "spicy": 2,
+  "must_order_cn": [
+   "鸳鸯锅—หม้อแบ่งเผ็ด/น้ำใส",
+   "牛肉—เนื้อวัวสไลซ์",
+   "时蔬—ผักสด"
+  ],
+  "why_locals": "人民网ระบุว่าติด黑珍珠ต่อเนื่อง 6 ปี ใช้หม้อส่วนตัวและมาตรฐาน鸳鸯锅 จึงแบ่งระดับเผ็ดให้ 7 คนได้ง่าย พร้อมวิวสองแม่น้ำ",
+  "tip": "เลือกน้ำใสครึ่งหม้อสำหรับผู้สูงอายุและเด็ก จองช่วง 17:00 ก่อนคิวดึกและยืนยันโต๊ะริมวิว",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "滟设火锅料理 南滨路店",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "อาหารบ้านๆ รสอ่อน",
+  "name_cn": "飞龙唐小馆（恒大世纪城店）",
+  "name_en": "Feilong Tang Xiaoguan",
+  "name_th_suggest": "เฟยหลงถัง เสี่ยวก่วน",
+  "area_cn": "渝北区 恒大世纪城",
+  "nearby": "anywhere",
+  "price_pp_cny": "~150–300¥",
+  "spicy": 1,
+  "must_order_cn": [
+   "白斩鸡—ไก่ต้มสับ",
+   "狮子头—ลูกชิ้นหมู",
+   "酸菜鱼—ปลาต้มผักดอง (ขอไม่เผ็ด)",
+   "肥肠—ไส้หมู"
+  ],
+  "why_locals": "ร้าน私房菜น้องใหม่黑珍珠 2025 ที่ข่าวระบุเมนูบ้านๆ ชัดเจน โดย白斩鸡และ狮子头เหมาะกับเด็ก/ผู้สูงอายุ",
+  "tip": "ไกลจากโรงแรม ควรไปเมื่อมีแผนฝั่ง渝北และจองโต๊ะ โทรขอ酸菜鱼不辣",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "飞龙唐小馆 恒大世纪城店",
+  "sources": [
+   "https://cq.people.com.cn/n2/2025/0113/c365402-41105814.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "เส้นท้องถิ่น",
+  "name_cn": "络耳胡面馆",
+  "name_en": "Luo Er Hu Noodle Shop",
+  "name_th_suggest": "ลั่วเอ่อร์หู เมี่ยนก่วน",
+  "area_cn": "重庆市区（分店以平台为准）",
+  "nearby": "anywhere",
+  "price_pp_cny": "~12–20¥",
+  "spicy": 2,
+  "must_order_cn": [
+   "小面—บะหมี่ฉงชิ่ง",
+   "豌杂面—บะหมี่ถั่วกับหมูสับ",
+   "清汤面—บะหมี่น้ำใส"
+  ],
+  "why_locals": "华龙网列为大众点评必吃榜 2025 ร้านใหม่ของ重庆ที่เป็นร้านชุมชนแบบ烟火气 เหมาะกับมื้อเร็วราคาย่อมเยา",
+  "tip": "ค้นสาขาใน大众点评ก่อน เพราะข่าวไม่ระบุสาขาเดียว ขอ清汤/少辣สำหรับเด็กและผู้สูงอายุ",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "络耳胡面馆",
+  "sources": [
+   "https://www.cqnews.net/1/detail/1387484497562664960/web/content_1387484497562664960.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "เจียงหูไช่",
+  "name_cn": "鬼冒火姜丝兔·江湖菜（江北店）",
+  "name_en": "Gui Mao Huo Ginger Rabbit Jianghu Cuisine",
+  "name_th_suggest": "กุ่ยเม่าไฟร์ กระต่ายขิง",
+  "area_cn": "江北区",
+  "nearby": "guanyinqiao",
+  "price_pp_cny": "~40–80¥",
+  "spicy": 3,
+  "must_order_cn": [
+   "姜丝兔—กระต่ายผัดขิง",
+   "江湖菜—กับข้าวเสฉวน",
+   "时蔬—ผักผัด"
+  ],
+  "why_locals": "华龙网列เป็นร้านใหม่ใน必吃榜 2025 สะท้อนอาหารบ้านๆ แบบคนท้องถิ่น",
+  "tip": "รสต้นฉบับเผ็ดมาก ให้สั่ง少辣/不辣ตั้งแต่แรกและให้เด็กกินเฉพาะเมนูผัก/ข้าว ควรเลี่ยงมื้อค่ำช่วงพีค",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "鬼冒火姜丝兔 江湖菜 江北店",
+  "sources": [
+   "https://www.cqnews.net/1/detail/1387484497562664960/web/content_1387484497562664960.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "หม้อไฟต้นตำรับ",
+  "name_cn": "陈眼镜火锅（总店）",
+  "name_en": "Chen Yanjing Hotpot",
+  "name_th_suggest": "เฉินเหยี่ยนจิ้ง ฮอตพอต",
+  "area_cn": "渝中区 长江二路",
+  "nearby": "jiefangbei",
+  "price_pp_cny": "~60–90¥",
+  "spicy": 3,
+  "must_order_cn": [
+   "牛油锅底—น้ำซุปเนื้อวัว",
+   "毛肚—ผ้าขี้ริ้ววัว",
+   "酥肉—หมูทอด"
+  ],
+  "why_locals": "华龙网报道ว่าเปิดมาตั้งแต่ 1994 และได้必吃榜เป็นครั้งที่สอง ลูกค้าท้องถิ่นพาครอบครัวมากินต่อกันหลายรุ่น",
+  "tip": "ต้นฉบับ麻辣มาก ไม่ใช่ตัวเลือกไม่เผ็ดสำหรับครอบครัวนี้ เว้นแต่ไปเพื่อชิมและขอ鸳鸯/清汤ล่วงหน้า",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "陈眼镜火锅 总店",
+  "sources": [
+   "https://www.cqnews.net/1/detail/1387484497562664960/web/content_1387484497562664960.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "restaurant",
+  "sub": "บะหมี่豌杂ไม่เผ็ดได้",
+  "name_cn": "花市豌杂面",
+  "name_en": "Huashi Wan Za Noodles",
+  "name_th_suggest": "ฮวาสื้อ หว่านจ๋า เมี่ยน",
+  "area_cn": "渝中区 上清寺",
+  "nearby": "jiefangbei",
+  "price_pp_cny": "~12–15¥",
+  "spicy": 2,
+  "must_order_cn": [
+   "豌杂面—บะหมี่ถั่วกับหมูสับ",
+   "小面—บะหมี่ฉงชิ่ง",
+   "清汤面—บะหมี่น้ำใส"
+  ],
+  "why_locals": "去哪儿 2025 ระบุเป็นร้านแนะนำมื้อกลางวันในย่าน上清寺 ราคาเข้าถึงง่ายและแบ่งสั่งหลายชามได้",
+  "tip": "สั่ง少油少辣หรือ清汤ให้เด็ก/ผู้สูงอายุ และหลีกเลี่ยงช่วงเที่ยงคนทำงาน",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "花市豌杂面",
+  "sources": [
+   "https://travelnews.qunar.com/qa_strategy/chongqing-food-tour-route-recommendation"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "cafe",
+  "sub": "ร้านน้ำชาเก่า",
+  "name_cn": "交通茶馆",
+  "name_en": "Jiaotong Teahouse",
+  "name_th_suggest": "เจียวทง ฉาก่วน",
+  "area_cn": "九龙坡区 黄桷坪正街4号附5号附近",
+  "nearby": "huangjueping",
+  "price_pp_cny": "~10–30¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "盖碗茶—ชาฝาครอบ",
+   "沱茶—ชาทัวฉา",
+   "花生瓜子—ถั่ว/เมล็ดแตง"
+  ],
+  "why_locals": "แหล่งข้อมูลสถานที่ระบุว่าเป็นโรงน้ำชาสไตล์ยุค 1970–80 ที่ยังใช้ชีวิตประจำวันของคน黄桷坪 ไม่ใช่คาเฟ่จัดฉาก",
+  "tip": "ทางเดินและที่นั่งอาจไม่สะดวกกับผู้สูงอายุ ไปช่วงเช้า/บ่ายต้นๆ และเช็กเวลาเพราะหน้าเดียวกันมี 7:00–19:00 กับ 9:00–17:00",
+  "hours": "约7:00–19:00；请当天确认",
+  "map_keyword_cn": "交通茶馆 黄桷坪正街",
+  "sources": [
+   "https://baike.baidu.com/item/%E4%BA%A4%E9%80%9A%E8%8C%B6%E9%A6%86/22597081"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "dessert",
+  "sub": "ขนมหวานฮ่องกง",
+  "name_cn": "香港小唐唐甜品（炫地购物中心店）",
+  "name_en": "Hong Kong Xiao Tang Tang Desserts",
+  "name_th_suggest": "เสี่ยวถังถัง ขนมหวานฮ่องกง",
+  "area_cn": "沙坪坝区 三峡广场 天陈路1号炫地购物中心B1",
+  "nearby": "ciqikou",
+  "price_pp_cny": "~22¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "杨枝甘露—มะม่วงสาคู",
+   "芒果布丁—พุดดิ้งมะม่วง",
+   "双皮奶—นมตุ๋นสองชั้น"
+  ],
+  "why_locals": "重庆本地宝ระบุว่ารสหวานนุ่มสดชื่นไม่เลี่ยน บรรยากาศจีนร่วมสมัย และราคาเฉลี่ย 22 หยวน",
+  "tip": "เหมาะเป็นของหวานหลังเที่ยว磁器口/三峡广场 ยืนยันสาขาเพราะแบรนด์มีหลายจุด",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "香港小唐唐甜品 炫地购物中心店",
+  "sources": [
+   "https://m.cq.bendibao.com/meishi/40897_8.shtm"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "breakfast",
+  "sub": "เกี๊ยวน้ำใส",
+  "name_cn": "大溪沟老麻抄手",
+  "name_en": "Daxigou Lao Ma Chaoshou",
+  "name_th_suggest": "ต้าเสียโกว เหล่าหมา เฉาโส่ว",
+  "area_cn": "渝中区 大溪沟",
+  "nearby": "jiefangbei",
+  "price_pp_cny": "~12–20¥",
+  "spicy": 2,
+  "must_order_cn": [
+   "清汤抄手—เกี๊ยวน้ำใส",
+   "红油抄手—เกี๊ยวน้ำมันพริก",
+   "紫菜汤—ซุปสาหร่าย"
+  ],
+  "why_locals": "去哪儿 2025 แนะนำเป็นมื้อเช้าและให้ราคา红油抄手 12–15 หยวน; รีวิว Trip.com ระบุว่าคนแน่นแต่เสิร์ฟเร็ว",
+  "tip": "ไปก่อน 08:30 หรือหลัง 10:00 ขอ清汤สำหรับผู้สูงอายุและเด็ก",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "大溪沟老麻抄手",
+  "sources": [
+   "https://travelnews.qunar.com/qa_strategy/chongqing-food-tour-route-recommendation",
+   "https://you.ctrip.com/food/1446243/20286840.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "breakfast",
+  "sub": "อาหารเช้าท้องถิ่น",
+  "name_cn": "学田湾孃嬢糯米团",
+  "name_en": "Xuetianwan Niangniang Sticky Rice Ball",
+  "name_th_suggest": "เสวียเถียนวาน หนางหนาง หนัวหมี่ถวน",
+  "area_cn": "渝中区 学田湾",
+  "nearby": "jiefangbei",
+  "price_pp_cny": "~5–8/ชิ้น¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "糯米团—ข้าวเหนียวห่อไส้กรอบ",
+   "豆浆—นมถั่วเหลือง",
+   "油条—ปาท่องโก๋จีน"
+  ],
+  "why_locals": "去哪儿 2025 แนะนำเป็นอาหารเช้าแบบสตรีท ราคา 5–8 หยวน เหมาะให้เด็กลองของกินท้องถิ่น",
+  "tip": "ข้าวเหนียวเหนียวมาก ให้ผู้สูงอายุกินน้อยๆ ไปเช้าและพกเงินสดย่อย",
+  "hours": "ตามวันนั้น (เช็ก Dianping)",
+  "map_keyword_cn": "学田湾孃嬢糯米团",
+  "sources": [
+   "https://travelnews.qunar.com/qa_strategy/chongqing-food-tour-route-recommendation"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "hidden_spot",
+  "sub": "ถนนศิลปะท้องถิ่น",
+  "name_cn": "黄桷坪涂鸦街",
+  "name_en": "Huangjueping Graffiti Street",
+  "name_th_suggest": "ถนนกราฟฟิตีหวงเจวี๋ยผิง",
+  "area_cn": "九龙坡区 黄桷坪",
+  "nearby": "huangjueping",
+  "price_pp_cny": "ฟรี–50¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "街边小吃—ของกินข้างทาง",
+   "咖啡—กาแฟ",
+   "盖碗茶—ชาฝาครอบ"
+  ],
+  "why_locals": "เส้นทางปี 2025 จับคู่ถนนกราฟฟิตีกับ交通茶馆 และข่าวท้องถิ่นปี 2025 กล่าวถึงการพัฒนาย่าน夜市/กิจกรรมใหม่ เป็นโซนศิลปะชุมชนที่ต่างจากแลนด์มาร์กหลัก",
+  "tip": "ไปช่วงบ่ายแก่ๆ แสงดี แต่มีพื้นต่างระดับ ควรใช้ DiDi ลงใกล้黄桷坪正街และเดินสั้นๆ",
+  "hours": "街区全天；店铺各自营业",
+  "map_keyword_cn": "黄桷坪涂鸦街",
+  "sources": [
+   "https://travelnews.qunar.com/ugc/chongqing-2day-night-hotspots",
+   "http://cq.people.com.cn/n2/2025/1212/c367650-41441083.html"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "hidden_spot",
+  "sub": "ถนนคาเฟ่/บิสโทร",
+  "name_cn": "紫薇路",
+  "name_en": "Ziwei Road",
+  "name_th_suggest": "ถนนจื่อเวย",
+  "area_cn": "江北区 黄泥磅",
+  "nearby": "guanyinqiao",
+  "price_pp_cny": "ฟรี; ร้านต่างๆ~30–120¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "手冲咖啡—กาแฟดริป",
+   "可颂—ครัวซองต์",
+   "小酒馆菜—อาหารบิสโทร"
+  ],
+  "why_locals": "ไกด์เขียนโดยคนเกิดและโตใน重庆ปี 2025 เรียกย่านนี้ว่า Little Bangkok และบอกว่ามีบิสโทร คราฟต์เบียร์ และเบเกอรี่อยู่ในระยะเดิน",
+  "tip": "เหมาะช่วงสายถึงบ่ายสำหรับคาเฟ่ ไม่ใช่จุดเดียวที่มีเวลาเปิด ให้เลือก店ใน大众点评ก่อนเรียกรถ",
+  "hours": "街区全天；店铺各自营业",
+  "map_keyword_cn": "紫薇路 重庆",
+  "sources": [
+   "https://www.explorechongqingwithli.com/journal/the-ultimate-list-of-12-featured-streets-most-tourists-miss-plus-how-to-get-there"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "hidden_spot",
+  "sub": "สวนสร้างสรรค์",
+  "name_cn": "重庆金山意库",
+  "name_en": "Ecool Chongqing",
+  "name_th_suggest": "อีคูล จงชิ่ง",
+  "area_cn": "渝北区 金山意库",
+  "nearby": "anywhere",
+  "price_pp_cny": "ฟรี–100¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "咖啡—กาแฟ",
+   "烘焙—เบเกอรี",
+   "创意餐—อาหารสร้างสรรค์"
+  ],
+  "why_locals": "ไกด์ท้องถิ่นปี 2025 แนะนำเป็น creative park ใกล้ IKEA/เอาต์เล็ต มีสตูดิโอ แกลเลอรี และร้านเฟอร์นิเจอร์ ไม่ใช่เส้นทางท่องเที่ยวหลัก",
+  "tip": "พื้นที่กว้างและอาจเดินมากกว่าที่คิด เหมาะกับผู้สูงอายุถ้าเลือก 1–2 ร้านและเรียกรถถึงจุดหมาย",
+  "hours": "园区/店铺各自营业",
+  "map_keyword_cn": "重庆金山意库",
+  "sources": [
+   "https://www.explorechongqingwithli.com/journal/the-ultimate-list-of-12-featured-streets-most-tourists-miss-plus-how-to-get-there"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "hidden_spot",
+  "sub": "ถนนประวัติศาสตร์",
+  "name_cn": "中山四路",
+  "name_en": "Zhongshan 4th Road",
+  "name_th_suggest": "ถนนจงซานสาย 4",
+  "area_cn": "渝中区 曾家岩",
+  "nearby": "jiefangbei",
+  "price_pp_cny": "ฟรี–80¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "街边咖啡—กาแฟข้างทาง",
+   "小吃—ของว่าง",
+   "茶—ชา"
+  ],
+  "why_locals": "ไกด์ปี 2025 เรียกว่า ‘ถนนสวยที่สุดของ重庆’ มีต้น黄葛ร่มครึ้มและอาคารประวัติศาสตร์ เป็นทางเดินสงบกว่าจุดยอดนิยม",
+  "tip": "นั่ง DiDi ไปจุดเริ่มถนนแล้วเดินเป็นช่วงสั้นๆ เลือกกลางวันและหลีกเลี่ยงฝน/พื้นลื่นสำหรับผู้สูงอายุ",
+  "hours": "全天开放；店铺各自营业",
+  "map_keyword_cn": "中山四路",
+  "sources": [
+   "https://www.explorechongqingwithli.com/journal/the-ultimate-list-of-12-featured-streets-most-tourists-miss-plus-how-to-get-there"
+  ],
+  "verified": true
+ },
+ {
+  "city": "chongqing",
+  "category": "hidden_spot",
+  "sub": "ย่านพักเงียบ/ร้านอาหาร",
+  "name_cn": "重庆天地",
+  "name_en": "Chongqing Tiandi",
+  "name_th_suggest": "ฉงชิ่งเทียนตี้",
+  "area_cn": "渝中区 华龙桥",
+  "nearby": "anywhere",
+  "price_pp_cny": "ฟรี; ร้านต่างๆ~50–200¥",
+  "spicy": 0,
+  "must_order_cn": [
+   "咖啡—กาแฟ",
+   "下午茶—อาฟเตอร์นูนที",
+   "粤菜/西餐—กวางตุ้ง/ตะวันตก"
+  ],
+  "why_locals": "ไกด์ท้องถิ่นปี 2025 ระบุว่าเป็นย่านสงบ มีร้านจีนและตะวันตกคุณภาพ เหมาะพักจากความวุ่นวายของ解放碑",
+  "tip": "ใช้เป็นแผนสำรองฝนตกหรือมื้อที่ต้องการรสไม่เผ็ด เลือกร้านในศูนย์ก่อนออกเดินทางเพื่อลดการเดิน",
+  "hours": "园区全天；店铺各自营业",
+  "map_keyword_cn": "重庆天地",
+  "sources": [
+   "https://www.explorechongqingwithli.com/journal/the-ultimate-list-of-12-featured-streets-most-tourists-miss-plus-how-to-get-there"
+  ],
+  "verified": true
+ }
+];
+
+const FOOD_CATS = { restaurant: "🍽️ ร้านอาหาร", cafe: "☕ คาเฟ่", dessert: "🍮 ของหวาน/น้ำชา", breakfast: "🥢 มื้อเช้า/ของกินเล่น", hidden_spot: "📍 มุมลับ" };
+const FOOD_SPICY = ["ไม่เผ็ด", "เผ็ดน้อย", "เผ็ดกลาง", "เผ็ดมาก"];
+const FOOD_NEAR = {
+  "hotel/IFS": "🏨 ใกล้โรงแรม IFS (Day 1–2, 5)",
+  "kuanzhai": "🏮 ใกล้ควานไจ่ (Day 5)",
+  "jiaozi": "💖 ใกล้ตึกแฝด/In99 (Day 5)",
+  "yulin": "🌳 ย่านยวี่หลิน ฝั่งใต้ (แวะขาลงตึกแฝด Day 5)",
+  "dongjiao": "🏭 ใกล้ตงเจียวจี้ (Day 2)",
+  "south/taikoo": "🛸 ใกล้ไท่กู่หลี่/เจี้ยนเซ่อลู่ (Day 1–2)",
+  "west": "⛰️ ฝั่งตะวันตก ทางไปตู้เจียงเยี่ยน/ซีหลิ่ง (Day 3–4)",
+  "jiuzhaigou": "❄️ ใกล้จิ่วไจ้โกว (แผน B)",
+  "jiefangbei": "🏨 ใกล้โรงแรมเจี่ยฟ่างเปย (Day 6–7, 10, 12)",
+  "hongyadong": "🏮 ใกล้หงหยาต้ง/ปาอีลู่ (Day 6)",
+  "guanyinqiao": "🏮 ใกล้กวนอินเฉียว (Day 8)",
+  "southbank": "🌊 ฝั่งใต้ หนานปินลู่ (Day 9)",
+  "ciqikou": "🎭 ใกล้ฉือชี่โข่ว (Day 10)",
+  "huangjueping": "🎨 ฝั่งตะวันตก หวงเจวี่ยผิง (อ้อมไป Day 10 ถ้าอยากลอง)",
+  "wulong": "🦖 ใกล้ที่พัก/จุดแวะอู่หลง (Day 11)",
+  "anywhere": "🧭 ทั่วเมือง (นั่ง DiDi ไปได้)"
+};
+
+const foodState = { city: "all", cat: "all", spicy: "all", near: "all" };
+
+function foodChips(rowId, key, options) {
+  const row = document.getElementById(rowId);
+  if (!row.dataset.label) row.dataset.label = row.innerHTML;
+  row.innerHTML = row.dataset.label + options.map(o =>
+    `<button class="chip ${foodState[key] === o.v ? "on" : ""}" onclick="setFoodFilter('${key}','${o.v}')">${o.t}</button>`
+  ).join("");
+}
+
+function setFoodFilter(key, v) {
+  foodState[key] = v;
+  renderFood();
+  const card = document.getElementById("food-city-row").closest(".card");
+  if (card && window.scrollY > card.offsetTop + card.offsetHeight) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderFood() {
+  renderFoodFlashcards();
+  const cities = [
+    { v: "all", t: "ทั้งหมด" }, { v: "chengdu", t: "🐼 เฉิงตู" }, { v: "chongqing", t: "🏙️ ฉงชิ่ง" }
+  ];
+  const cats = [{ v: "all", t: "ทั้งหมด" }].concat(Object.keys(FOOD_CATS).map(k => ({ v: k, t: FOOD_CATS[k] })));
+  const sp = [
+    { v: "all", t: "ทุกระดับ" }, { v: "0", t: "🟢 ไม่เผ็ด" }, { v: "1", t: "🟡 เผ็ดน้อย" },
+    { v: "23", t: "🔴 เผ็ดกลาง–มาก" }
+  ];
+  const nears = [{ v: "all", t: "ทุกย่าน" }].concat(
+    Object.keys(FOOD_NEAR).filter(k => FOOD_PLACES.some(f => f.nearby === k)).map(k => ({ v: k, t: FOOD_NEAR[k] }))
+  );
+  foodChips("food-city-row", "city", cities);
+  foodChips("food-cat-row", "cat", cats);
+  foodChips("food-spicy-row", "spicy", sp);
+  foodChips("food-near-row", "near", nears);
+
+  const list = FOOD_PLACES.filter(f =>
+    (foodState.city === "all" || f.city === foodState.city) &&
+    (foodState.cat === "all" || f.category === foodState.cat) &&
+    (foodState.spicy === "all" || (foodState.spicy === "23" ? f.spicy >= 2 : String(f.spicy) === foodState.spicy)) &&
+    (foodState.near === "all" || f.nearby === foodState.near)
+  );
+  document.getElementById("food-count").textContent = `แสดง ${list.length} / ${FOOD_PLACES.length} แห่ง`;
+
+  const grid = document.getElementById("food-grid");
+  if (!list.length) { grid.innerHTML = `<div class="food-empty card">ไม่พบร้านตามเงื่อนไข ลองเปลี่ยนตัวกรองดูครับ</div>`; return; }
+  grid.innerHTML = list.map((f, i) => {
+    const ck = regCopy(f.name_cn);
+    const fk = regFlash(`${f.name_th_suggest} • ${f.name_cn}`, orderScript(f), "โพยสั่งอาหาร: แจ้งไม่เผ็ด ไม่ใส่พริก/ฮวาเจียว และทำแยกจาน", true);
+    const cityBadge = f.city === "chengdu" ? "b-mint" : "b-sky";
+    const amap = "https://uri.amap.com/search?keyword=" + encodeURIComponent(f.map_keyword_cn || f.name_cn) + "&city=" + (f.city === "chengdu" ? "成都" : "重庆");
+    const dishes = (f.must_order_cn || []).map(d => `<span class="dish">${d}</span>`).join("");
+    return `
+      <div class="food-card">
+        <div class="flex-wrap">
+          <span class="badge ${cityBadge}">${f.city === "chengdu" ? "🐼 เฉิงตู" : "🏙️ ฉงชิ่ง"}</span>
+          <span class="badge b-coral">${FOOD_CATS[f.category] || f.category}${f.sub ? " • " + f.sub : ""}</span>
+          <span class="badge spicy-${f.spicy}">${["🌿 ", "", "🌶️ ", "🌶️🌶️ "][f.spicy]}${FOOD_SPICY[f.spicy]}</span>
+        </div>
+        <div>
+          <div class="f-name">${f.name_th_suggest}</div>
+          <div class="f-cn">${f.name_cn}</div>
+          <div class="f-en">${f.name_en || ""}${f.area_cn ? " • 📍 " + f.area_cn : ""}</div>
+        </div>
+        <div class="flex-wrap">
+          <span class="badge b-amber">💰 ${f.price_pp_cny} /คน</span>
+          ${f.hours ? `<span class="badge b-sky">🕐 ${f.hours}</span>` : ""}
+        </div>
+        ${f.nearby && FOOD_NEAR[f.nearby] ? `<div class="badge b-mint" style="align-self:flex-start;">${FOOD_NEAR[f.nearby]}</div>` : ""}
+        ${dishes ? `<div class="f-box"><strong style="font-size:0.76rem;">⭐ เมนูห้ามพลาด:</strong><br>${dishes}</div>` : ""}
+        <div class="f-box" style="border-left:3px solid var(--amber);"><strong style="color:var(--amber);">💡 ทำไมคนท้องถิ่นชอบ:</strong><div class="f-txt">${f.why_locals}</div></div>
+        ${f.tip ? `<div class="f-txt">⏰ <strong>ทริค:</strong> ${f.tip}</div>` : ""}
+        <div class="flex-wrap">
+          <button class="btn" onclick="copyByKey('${ck}')">📋 คัดลอกชื่อจีน</button>
+          <button class="btn btn-coral" onclick="openFlash('${fk}')">🔍 โพยสั่งอาหาร</button>
+          <a class="btn btn-sky" href="${amap}" target="_blank" rel="noopener">🧭 Amap</a>
+        </div>
+        ${f.sources && f.sources.length ? `<div class="f-en">🔗 <a href="${f.sources[0]}" target="_blank" rel="noopener" style="color:var(--sky);">แหล่งข้อมูล</a></div>` : ""}
+      </div>`;
+  }).join("");
+}
+
+function orderScript(f) {
+  const dishes = (f.must_order_cn || []).map(d => "• " + String(d).replace(/\s*[（(].*?[）)]\s*$/, "")).join("\n");
+  return `您好！我们在「${f.name_cn}」想点以下菜：\n${dishes}\n\n我们有2位65岁以上老人和1位6岁小孩：\n请做【不辣/免辣】，不要辣椒和花椒。\n有辣的菜请分开做。\n谢谢！`;
+}
+
+const FOOD_FLASHCARDS = [
+  { tag: "🌿 ไม่เผ็ดเลย (ส.ว.+น้อง)", cn: "我们有老人和小孩，请做完全不要辣（免辣），不要辣椒和花椒。", th: "เรามีผู้สูงอายุและเด็ก ขอทำแบบไม่เผ็ดเลย ไม่ใส่พริก ไม่ใส่ฮวาเจียว" },
+  { tag: "🌶️ เผ็ดน้อย (ผู้ใหญ่)", cn: "这道菜请做微辣，不要中辣。", th: "จานนี้ขอเผ็ดน้อย (ไม่เอาเผ็ดกลาง) ครับ" },
+  { tag: "🍲 ทำแยกจาน", cn: "辣的和不辣的分开做，谢谢！", th: "จานเผ็ดกับจานไม่เผ็ดทำแยกกันนะครับ ขอบคุณ" },
+  { tag: "👨‍👩‍👧‍👦 โต๊ะ 7 คน", cn: "您好，7位，有老人和小孩，请问大桌要等多久？可以微信排号吗？", th: "สวัสดีครับ มา 7 ท่าน มีผู้สูงอายุและเด็ก โต๊ะใหญ่ต้องรอนานไหมครับ จองคิวผ่าน WeChat ได้ไหมครับ?" },
+  { tag: "🍵 ขอน้ำร้อน 7 แก้ว", cn: "请给我们7杯温水（热水），谢谢！", th: "ขอน้ำอุ่น 7 แก้วครับ ขอบคุณ" },
+  { tag: "🚫 ไม่ใส่ผงชูรส", cn: "请不要放味精，少放盐。", th: "ขอไม่ใส่ผงชูรส และลดเกลือครับ" },
+  { tag: "🥜 แพ้ถั่วลิสง", cn: "我们对花生过敏，请一定不要放花生！", th: "เราแพ้ถั่วลิสง ขอไม่ใส่ถั่วลิสงเด็ดขาดครับ" },
+  { tag: "🥢 ขอช้อน/ที่ตัด", cn: "请给我们7个勺子和一双筷子，还有儿童餐具。", th: "ขอช้อน 7 คัน ตะเกียบ 1 คู่ และอุปกรณ์สำหรับเด็กครับ" },
+  { tag: "💳 แยกจ่าย ≤200¥", cn: "请问可以分开付吗？每笔不超过200元。", th: "ขอแยกจ่ายได้ไหมครับ ยอดละไม่เกิน 200 หยวน?" }
+];
+
+function renderFoodFlashcards() {
+  document.getElementById("food-flashcards").innerHTML = FOOD_FLASHCARDS.map(f => {
+    const ck = regCopy(f.cn);
+    const fk = regFlash(f.tag, f.cn, f.th);
+    return `
+      <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+        <div>
+          <span class="badge b-coral">${f.tag}</span>
+          <div style="font-weight:700;font-size:0.95rem;margin-top:6px;">${f.cn}</div>
+          <div style="font-size:0.76rem;color:var(--text-sub);margin-top:4px;">${f.th}</div>
+        </div>
+        <div class="flex-wrap">
+          <button class="btn" style="flex:1;" onclick="copyByKey('${ck}')">📋 คัดลอก</button>
+          <button class="btn btn-coral" style="flex:1;" onclick="openFlash('${fk}')">🔍 ขยายเต็มจอ</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// =========================================================
 // 11. INIT
 // =========================================================
 function updateOnlineBar() {
@@ -2018,6 +3268,7 @@ window.onload = function () {
   renderWsCards();
   renderWsCharts();
   renderToolkit();
+  renderFood();
   readHash();
   updateOnlineBar();
   window.addEventListener("online", updateOnlineBar);
